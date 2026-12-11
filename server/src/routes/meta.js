@@ -25,7 +25,7 @@ router.get("/status", (_req, res) => {
       liveWeather: config.openWeatherKey ? "openweather" : "open-meteo",
       images: config.cloudinaryEnabled ? "cloudinary" : dbInfo().kind === "mongo" ? "mongodb" : "disk",
       vision: geminiEnabled() ? "gemini" : "off",
-      emailCodes: emailDelivery(),
+      emailCodes: config.emailVerification ? emailDelivery() : "off",
       googleSignIn: Boolean(config.googleClientId),
       androidApp: Boolean(apkPath() || config.androidApkUrl),
     },

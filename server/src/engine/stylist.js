@@ -79,7 +79,7 @@ Return STRICT JSON:
 }
 Exactly one "best". rankings length must equal ${outfits.length}.`;
     // The looks are already ranked locally; Gemini only polishes the write-up, so don't keep the user waiting on it.
-    const out = await geminiJson(prompt, [], { timeoutMs: 18000, attemptMs: 14000 });
+    const out = await geminiJson(prompt, [], { fast: true, timeoutMs: 12000, attemptMs: 8000 });
     const rankings = outfits.map((_, i) => {
       const r = (out.rankings || []).find((x) => Number(x.index) === i) || {};
       return { index: i, verdict: ["best", "good", "pass"].includes(r.verdict) ? r.verdict : "good", reason: clampWords(r.reason || outfits[i].reasons[0], 24) };

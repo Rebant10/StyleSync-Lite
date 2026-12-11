@@ -7,6 +7,8 @@ let client = null;
 // (quotas are per model). Google retires models for new keys without notice, so keep several generations here.
 const FALLBACKS = {
   text: ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-lite-latest", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest"],
+  // Answer in a few seconds without long thinking: used where someone is waiting on the result.
+  fast: ["gemini-flash-lite-latest", "gemini-3.5-flash-lite"],
   image: ["gemini-3.1-flash-lite-image", "gemini-3.1-flash-image", "gemini-nano-banana-2.1", "gemini-2.5-flash-image"],
 };
 // How long a model is skipped after it fails. Retired models stay skipped until the server restarts.
@@ -100,11 +102,14 @@ async function generate(chain, request, { timeoutMs, attemptMs = timeoutMs }) {
   throw new Error(`no Gemini model answered in time (${String(last?.message || "timed out").slice(0, 120)})`);
 }
 
-/** Ask Gemini for strict JSON. `images` is an optional list of { buffer, mimeType }. */
-export async function geminiJson(prompt, images = [], { timeoutMs = 25000, attemptMs, temperature = 0.6 } = {}) {
+/**
+ * Ask Gemini for strict JSON. `images` is an optional list of { buffer, mimeType }.
+ * `fast` tries the quick models first, for short write-ups that a page is waiting on.
+ */
+export async function geminiJson(prompt, images = [], { timeoutMs = 25000, attemptMs, fast = false, temperature = 0.6 } = {}) {
   const parts = [...images.map(imagePart), { text: prompt }];
   const res = await generate(
-    [config.geminiTextModel, ...FALLBACKS.text],
+    [...(fast ? FALLBACKS.fast : []), config.geminiTextModel, ...FALLBACKS.text],
     { contents: [{ role: "user", parts }], config: { responseMimeType: "application/json", temperature } },
     { timeoutMs, attemptMs },
   );

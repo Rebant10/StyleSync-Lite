@@ -29,7 +29,7 @@ const FEATURE_LABEL = {
   photoTryOn: ["Photo try-on", (v) => (v === "billing" ? "Needs billing on the Gemini key" : v ? "On" : "Needs GEMINI_API_KEY")],
   liveWeather: ["Weather", (v) => (v === "openweather" ? "OpenWeather" : v ? "Open-Meteo (live)" : "Demo cities")],
   images: ["Photo storage", (v) => ({ cloudinary: "Cloudinary", mongodb: "MongoDB", disk: "Local disk" })[v] || "Local disk"],
-  emailCodes: ["Email codes", (v) => ({ brevo: "Sent by email (Brevo)", smtp: "Sent by email (SMTP)" })[v] || "Printed in the server log"],
+  emailCodes: ["Email codes", (v) => ({ brevo: "Sent by email (Brevo)", smtp: "Sent by email (SMTP)", off: "Off (sign-up needs no code)" })[v] || "Printed in the server log"],
   googleSignIn: ["Google sign-in", (v) => (v ? "On" : "Needs GOOGLE_CLIENT_ID")],
   vision: ["Photo detection", (v) => (v === "gemini" ? "Gemini" : "Needs GEMINI_API_KEY (colours only)")],
 };
@@ -336,7 +336,7 @@ export default function Profile() {
               <ul className="grid gap-1.5 text-xs">
                 {Object.entries(FEATURE_LABEL).map(([k, [label, fmt]]) => (
                   <li key={k} className="flex items-center gap-2">
-                    {status[k] ? <Check className="size-3.5 text-success" /> : <CircleDashed className="size-3.5 text-muted-foreground" />}
+                    {status[k] && !["off", "billing"].includes(status[k]) ? <Check className="size-3.5 text-success" /> : <CircleDashed className="size-3.5 text-muted-foreground" />}
                     <span className="flex-1">{label}</span>
                     <span className="text-muted-foreground">{fmt(status[k])}</span>
                   </li>

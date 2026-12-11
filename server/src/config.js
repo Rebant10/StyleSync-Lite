@@ -1,7 +1,14 @@
 import "dotenv/config";
 import crypto from "node:crypto";
+import dns from "node:dns";
 import fs from "node:fs";
+import net from "node:net";
 import path from "node:path";
+
+// Node gives each address of a host only 250 ms and then abandons it. Where IPv6 doesn't work (Render, many Wi-Fi
+// networks), a slow link to a far-away API such as Open-Meteo then fails with "fetch failed" although IPv4 is fine.
+dns.setDefaultResultOrder("ipv4first");
+net.setDefaultAutoSelectFamilyAttemptTimeout(2500);
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA_DIR = path.resolve(ROOT, process.env.DATA_DIR || "data");

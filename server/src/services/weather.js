@@ -2,14 +2,29 @@ import { config } from "../config.js";
 
 const cache = new Map();
 const TTL = 10 * 60 * 1000;
+// Demo data from a failed lookup is only kept briefly, so the next request tries the live service again.
+const FALLBACK_TTL = 60 * 1000;
 
 const cached = async (key, fn) => {
   const hit = cache.get(key);
-  if (hit && Date.now() - hit.at < TTL) return hit.value;
-  const value = await fn();
-  cache.set(key, { at: Date.now(), value });
+  if (hit && Date.now() - hit.at < hit.ttl) return hit.value;
+  let ttl = TTL;
+  const value = await fn(() => (ttl = FALLBACK_TTL));
+  cache.set(key, { at: Date.now(), value, ttl });
   return value;
 };
+
+const why = (e) => `${e.message}${e.cause?.code ? ` (${e.cause.code})` : ""}`;
+
+/** fetch with one retry on network errors (not on HTTP errors), which are often a single dropped connection. */
+async function fetchRetry(url, ms) {
+  try {
+    return await fetch(url, { signal: AbortSignal.timeout(ms) });
+  } catch {
+    await new Promise((r) => setTimeout(r, 400));
+    return fetch(url, { signal: AbortSignal.timeout(ms) });
+  }
+}
 
 // WMO weather interpretation codes → OpenWeather-style condition names.
 function wmo(code) {
@@ -78,7 +93,7 @@ function demoForecast(city, days = 7) {
 async function geocode(city) {
   return cached(`geo:${city.toLowerCase()}`, async () => {
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(6000) });
+    const res = await fetchRetry(url, 6000);
     if (!res.ok) throw new Error(`Geocoding failed (${res.status})`);
     const data = await res.json();
     const hit = data.results?.[0];
@@ -94,7 +109,7 @@ async function openMeteo(city) {
     `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}` +
     `&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day` +
     `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=7&timezone=auto`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(7000) });
+  const res = await fetchRetry(url, 7000);
   if (!res.ok) throw new Error(`Open-Meteo failed (${res.status})`);
   const data = await res.json();
   const [condition, description] = wmo(data.current.weather_code);
@@ -151,7 +166,7 @@ const UNSET = { city: "", temp: 25, feelsLike: 25, condition: "Clear", descripti
 export async function getWeather(city = "") {
   const name = String(city || "").trim();
   if (!name) return { ...UNSET };
-  return cached(`now:${name.toLowerCase()}`, async () => {
+  return cached(`now:${name.toLowerCase()}`, async (fallback) => {
     if (config.openWeatherKey) {
       try {
         const ow = await openWeather(name);
@@ -169,11 +184,12 @@ export async function getWeather(city = "") {
         if (demo) return demo;
         throw new CityNotFoundError(name);
       }
-      cache.set(`fc:${name.toLowerCase()}`, { at: Date.now(), value: om.forecast });
+      cache.set(`fc:${name.toLowerCase()}`, { at: Date.now(), value: om.forecast, ttl: TTL });
       return om.current;
     } catch (e) {
       if (e instanceof CityNotFoundError) throw e;
-      console.warn("[weather] Open-Meteo failed, using demo data:", e.message);
+      console.warn("[weather] Open-Meteo failed, using demo data:", why(e));
+      fallback();
       const demo = demoWeather(name);
       if (demo) return demo;
       return { city: title(name), temp: 26, feelsLike: 27, condition: "Clear", description: "estimated (offline)", humidity: 55, wind: 6, isDay: true, source: "estimate" };
@@ -184,13 +200,14 @@ export async function getWeather(city = "") {
 export async function getForecast(city = "") {
   const name = String(city || "").trim();
   if (!name) return demoForecast("");
-  return cached(`fc:${name.toLowerCase()}`, async () => {
+  return cached(`fc:${name.toLowerCase()}`, async (fallback) => {
     try {
       const om = await openMeteo(name);
       if (om.notFound) return demoForecast(name);
       return om.forecast;
     } catch (e) {
-      console.warn("[weather] forecast failed, using demo:", e.message);
+      console.warn("[weather] forecast failed, using demo:", why(e));
+      fallback();
       return demoForecast(name);
     }
   });
