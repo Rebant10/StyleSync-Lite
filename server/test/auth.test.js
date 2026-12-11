@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import vm from "node:vm";
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "stylesync-auth-"));
 Object.assign(process.env, { DATA_DIR: dir, UPLOADS_DIR: path.join(dir, "uploads"), MONGODB_URI: "", NODE_ENV: "development", SMTP_HOST: "", GOOGLE_CLIENT_ID: "", JWT_SECRET: "test-secret" });
@@ -105,4 +106,11 @@ test("app hand-off codes are single use", async () => {
   assert.ok(first.token);
   const second = await post("/app-exchange", { code: body.code });
   assert.equal(second.status, 401);
+});
+
+test("the app's Google sign-in page has a script that runs", async () => {
+  const html = await (await fetch(base.replace("/api/auth", "/app/google"))).text();
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  assert.equal(scripts.length, 1);
+  assert.doesNotThrow(() => new vm.Script(scripts[0]));
 });

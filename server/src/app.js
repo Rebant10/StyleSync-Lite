@@ -42,7 +42,7 @@ function appGooglePage(clientId) {
 <body><div class="c"><h2>StyleSync</h2><p>Continue with Google to sign in to the StyleSync app.</p><div id="btn"></div><p id="msg"></p></div>
 <script>
 const CLIENT = ${JSON.stringify(clientId || "")};
-const msg = (h) => (document.getElementById("msg").innerHTML = h);
+const msg = (text) => (document.getElementById("msg").textContent = text);
 async function done(r) {
   msg("Signing you in…");
   const g = await fetch("/api/auth/google", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ credential: r.credential }) });
@@ -53,7 +53,11 @@ async function done(r) {
   if (!h.ok) return msg(hj.error || "Sign-in failed — try again.");
   const link = "stylesync://auth?code=" + encodeURIComponent(hj.code);
   location.href = link;
-  msg('Signed in. If the app didn\'t open, <a href="' + link + '">tap here to return to StyleSync</a>.');
+  msg("Signed in. If the app didn't open, ");
+  const a = document.createElement("a");
+  a.href = link;
+  a.textContent = "tap here to return to StyleSync";
+  document.getElementById("msg").append(a, ".");
 }
 window.onload = () => {
   if (!CLIENT) return msg("Google sign-in isn't set up on this server yet (GOOGLE_CLIENT_ID is missing in server/.env).");
