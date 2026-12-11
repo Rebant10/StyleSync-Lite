@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dev-dist/
+.env
+.env.*
+!.env.example
+
+# Local runtime data (JSON database, JWT secret, uploaded photos)
+server/data/
+server/uploads/
+
+.DS_Store
+*.log

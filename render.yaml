@@ -1,0 +1,25 @@
+# One-click deploy on Render's free plan: Dashboard → New → Blueprint → pick the repository that has this file at its top level.
+# Render asks for the values marked sync: false while creating the service.
+services:
+  - type: web
+    name: stylesync-lite
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run render-build
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # Sign-up works without email codes until you add BREVO_API_KEY and MAIL_FROM; then delete this line's variable.
+      - key: EMAIL_VERIFICATION
+        value: "off"

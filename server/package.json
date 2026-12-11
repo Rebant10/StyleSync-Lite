@@ -1,0 +1,32 @@
+{
+  "name": "stylesync-lite-server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "StyleSync Lite API — the StyleSync wardrobe and AI stylist, with Gemini doing the photo recognition so it fits a free server",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=../shared src/server.js --dev",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "@google/genai": "^2.31.0",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.7.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^7.0.13",
+    "sharp": "0.34.5"
+  },
+  "overrides": {
+    "sharp": "$sharp"
+  }
+}

@@ -1,0 +1,221 @@
+// Well-known fragrances people actually own, so adding a perfume is a pick from a list instead of typing.
+// Note pyramids are hand-curated from the brands' published notes (trimmed to the ones you can smell).
+// type: wardrobe sub type · family: PERFUME_FAMILIES id · pyramid: "top | heart | base" ·
+// for: men | women | unisex · intensity · time: day | night | any
+
+import { parsePyramid } from "./scent.js";
+
+const p = (brand, name, type, family, pyramid, forWho, intensity, time) => {
+  const { top, heart, base } = parsePyramid(pyramid);
+  return {
+    id: `${brand} ${name}`.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    brand,
+    name,
+    type,
+    family,
+    top,
+    heart,
+    base,
+    notes: [...top, ...heart, ...base].join(", "),
+    for: forWho,
+    intensity,
+    time,
+  };
+};
+
+const EDP = "eau de parfum";
+const EDT = "eau de toilette";
+
+export const PERFUMES = [
+  // Men
+  p("Dior", "Sauvage EDT", EDT, "aromatic", "Calabrian bergamot, pepper | Sichuan pepper, lavender, pink pepper, vetiver, patchouli, geranium, elemi | ambroxan, cedar, labdanum", "men", "strong", "any"),
+  p("Dior", "Sauvage EDP", EDP, "aromatic", "bergamot | Sichuan pepper, lavender, star anise, nutmeg | ambroxan, vanilla", "men", "strong", "any"),
+  p("Dior", "Sauvage Elixir", EDP, "spicy", "cinnamon, nutmeg, cardamom, grapefruit | lavender | licorice, sandalwood, amber, patchouli, vetiver", "men", "strong", "night"),
+  p("Dior", "Homme Intense", EDP, "floral", "lavender | iris, ambrette, pear | vetiver, cedar", "men", "moderate", "night"),
+  p("Dior", "Fahrenheit", EDT, "leather", "bergamot, lemon, mandarin, lavender, nutmeg flower | violet leaf, nutmeg, carnation, jasmine | leather, vetiver, musk, amber, patchouli", "men", "strong", "night"),
+  p("Chanel", "Bleu de Chanel EDP", EDP, "woody", "grapefruit, lemon, mint, pink pepper, bergamot | ginger, nutmeg, jasmine | incense, amber, cedar, sandalwood, patchouli, white musk", "men", "moderate", "any"),
+  p("Chanel", "Bleu de Chanel EDT", EDT, "woody", "grapefruit, lemon, mint, pink pepper | ginger, nutmeg, jasmine, iso e super | incense, vetiver, cedar, sandalwood, white musk", "men", "moderate", "day"),
+  p("Chanel", "Allure Homme Sport", EDT, "fresh", "orange, blood mandarin, sea notes, aldehydes | pepper, neroli, cedar | tonka bean, vanilla, white musk, amber, vetiver", "men", "moderate", "day"),
+  p("Chanel", "Platinum Égoïste", EDT, "aromatic", "lavender, rosemary, petitgrain, neroli | geranium, clary sage, jasmine | vetiver, oakmoss, cedar, labdanum", "men", "moderate", "day"),
+  p("Giorgio Armani", "Acqua di Giò", EDT, "aquatic", "bergamot, lime, lemon, neroli, mandarin | marine notes, jasmine, rosemary, peach, freesia | white musk, cedar, oakmoss, patchouli, amber", "men", "moderate", "day"),
+  p("Giorgio Armani", "Acqua di Giò Profondo", EDP, "aquatic", "sea notes, bergamot, green mandarin | rosemary, lavender, cypress, mastic | mineral notes, musk, patchouli, amber", "men", "moderate", "day"),
+  p("Giorgio Armani", "Acqua di Giò Profumo", EDP, "aquatic", "sea notes, bergamot | rosemary, sage, geranium | incense, patchouli", "men", "moderate", "any"),
+  p("Giorgio Armani", "Armani Code", EDT, "spicy", "lemon, bergamot | star anise, olive blossom, guaiac wood | leather, tonka bean, tobacco", "men", "moderate", "night"),
+  p("Giorgio Armani", "Stronger With You", EDT, "gourmand", "cardamom, pink pepper, violet leaf | sage, lavender, cinnamon | chestnut, vanilla, cedar, amberwood", "men", "moderate", "night"),
+  p("Versace", "Eros", EDT, "aromatic", "mint, green apple, lemon | tonka bean, ambroxan, geranium | vanilla, vetiver, oakmoss, cedar", "men", "strong", "night"),
+  p("Versace", "Eros Flame", EDP, "spicy", "lemon, mandarin, black pepper, rosemary, chinotto | pepperwood, geranium, rose | tonka bean, vanilla, sandalwood, patchouli, cedar", "men", "strong", "night"),
+  p("Versace", "Dylan Blue", EDT, "aromatic", "bergamot, grapefruit, fig leaf, water notes | violet leaf, black pepper, papyrus, patchouli, ambroxan | musk, incense, tonka bean, saffron", "men", "moderate", "any"),
+  p("Versace", "Pour Homme", EDT, "citrus", "lemon, neroli, bergamot, rose | hyacinth, clary sage, cedar, geranium | tonka bean, musk, amber", "men", "light", "day"),
+  p("Rabanne", "1 Million", EDT, "spicy", "grapefruit, mint, blood mandarin | rose, cinnamon, spicy notes | leather, amber, woody notes, patchouli", "men", "strong", "night"),
+  p("Rabanne", "Invictus", EDT, "aquatic", "grapefruit, sea notes, mandarin | bay leaf, jasmine | guaiac wood, ambergris, oakmoss, patchouli", "men", "strong", "day"),
+  p("Rabanne", "Phantom", EDT, "aromatic", "lemon | lavender | vanilla, vetiver, patchouli", "men", "moderate", "any"),
+  p("Jean Paul Gaultier", "Le Male", EDT, "aromatic", "mint, lavender, cardamom, bergamot, artemisia | cinnamon, orange blossom, cumin | vanilla, tonka bean, sandalwood, amber, cedar", "men", "strong", "night"),
+  p("Jean Paul Gaultier", "Le Male Le Parfum", EDP, "oriental", "cardamom | lavender, iris | vanilla, woody notes", "men", "strong", "night"),
+  p("Jean Paul Gaultier", "Le Male Elixir", EDP, "gourmand", "lavender, mint | vanilla, benzoin | honey, tonka bean, tobacco", "men", "strong", "night"),
+  p("Jean Paul Gaultier", "Ultra Male", EDT, "gourmand", "pear, mint, bergamot, lemon | cinnamon, clary sage, caraway, lavender | black vanilla, amber, patchouli, cedar", "men", "strong", "night"),
+  p("Jean Paul Gaultier", "Le Beau", EDT, "gourmand", "bergamot | coconut | tonka bean", "men", "moderate", "day"),
+  p("Yves Saint Laurent", "Y EDP", EDP, "aromatic", "apple, ginger, bergamot | sage, juniper berries, geranium | amberwood, tonka bean, cedar, vetiver, olibanum", "men", "strong", "any"),
+  p("Yves Saint Laurent", "La Nuit de L'Homme", EDT, "spicy", "cardamom | bergamot, lavender, cedar | vetiver, caraway", "men", "moderate", "night"),
+  p("Yves Saint Laurent", "L'Homme", EDT, "woody", "ginger, bergamot, lemon | spices, violet leaf, white pepper, basil | cedar, tonka bean, vetiver", "men", "moderate", "day"),
+  p("Yves Saint Laurent", "MYSLF", EDP, "floral", "bergamot | orange blossom | woody notes, patchouli, ambrofix", "men", "moderate", "any"),
+  p("Yves Saint Laurent", "Kouros", EDT, "aromatic", "aldehydes, coriander, clary sage, bergamot | carnation, patchouli, cinnamon, geranium, jasmine | leather, honey, amber, musk, vanilla", "men", "strong", "night"),
+  p("Prada", "Luna Rossa Carbon", EDT, "aromatic", "bergamot, pepper | lavender, metallic notes | ambroxan, patchouli", "men", "moderate", "any"),
+  p("Prada", "L'Homme", EDT, "floral", "neroli, black pepper, cardamom | iris, violet, geranium, mate | amber, cedar, patchouli, sandalwood", "men", "moderate", "any"),
+  p("Hugo Boss", "Boss Bottled", EDT, "woody", "apple, plum, lemon, bergamot, geranium | cinnamon, mahogany, carnation | vanilla, sandalwood, cedar, vetiver", "men", "moderate", "any"),
+  p("Hugo Boss", "The Scent", EDT, "spicy", "ginger, mandarin, bergamot | maninka fruit, lavender | leather, woody notes", "men", "moderate", "night"),
+  p("Hugo Boss", "Hugo Man", EDT, "aromatic", "green apple, mint, lavender, grapefruit, basil | sage, geranium, carnation, jasmine | fir resin, cedar, patchouli, oakmoss", "men", "moderate", "day"),
+  p("Hermès", "Terre d'Hermès", EDT, "woody", "orange, grapefruit | pepper, geranium, flint | vetiver, cedar, patchouli, benzoin", "men", "moderate", "any"),
+  p("Tom Ford", "Noir Extreme", EDP, "gourmand", "cardamom, nutmeg, saffron, mandarin, neroli | kulfi, rose, orange blossom, jasmine | vanilla, amber, sandalwood, woody notes", "men", "strong", "night"),
+  p("Viktor&Rolf", "Spicebomb", EDT, "spicy", "pink pepper, elemi, grapefruit, bergamot | cinnamon, saffron, paprika | tobacco, leather, vetiver", "men", "strong", "night"),
+  p("Bvlgari", "Man in Black", EDP, "spicy", "rum, spices | tuberose, iris, leather | tonka bean, benzoin, guaiac wood", "men", "strong", "night"),
+  p("Issey Miyake", "L'Eau d'Issey Pour Homme", EDT, "citrus", "yuzu, lemon, bergamot, mandarin, coriander | nutmeg, water lily, saffron, geranium, blue lotus | vetiver, tobacco, sandalwood, cedar, musk", "men", "moderate", "day"),
+  p("Ralph Lauren", "Polo Blue", EDT, "aquatic", "cucumber, melon, mandarin | basil, sage, geranium | suede, woody notes, musk", "men", "moderate", "day"),
+  p("Abercrombie & Fitch", "Fierce", "cologne", "aromatic", "lemon, orange, petitgrain, fir, cardamom | jasmine, lily of the valley, rosemary, sage | musk, oakmoss, rosewood, vetiver, sandalwood", "men", "moderate", "any"),
+  p("Azzaro", "Chrome", EDT, "fresh", "lemon, neroli, bergamot, pineapple, rosemary | cyclamen, coriander, jasmine, oakmoss | tonka bean, cardamom, musk, sandalwood, cedar", "men", "light", "day"),
+  p("Azzaro", "The Most Wanted", EDP, "gourmand", "cardamom | toffee | amberwood", "men", "strong", "night"),
+  p("Creed", "Aventus", EDP, "fruity", "pineapple, bergamot, blackcurrant, apple | birch, patchouli, jasmine, rose | musk, oakmoss, ambergris, vanilla", "men", "strong", "any"),
+  p("Creed", "Green Irish Tweed", EDP, "fresh", "lemon verbena, iris | violet leaf | ambergris, sandalwood", "men", "moderate", "day"),
+  p("Parfums de Marly", "Layton", EDP, "aromatic", "apple, lavender, bergamot, mandarin | geranium, violet, jasmine | vanilla, cardamom, sandalwood, pepper, patchouli, guaiac wood", "men", "strong", "night"),
+  p("Amouage", "Interlude Man", EDP, "oriental", "oregano, pimento, bergamot | amber, incense, opoponax, cistus | leather, agarwood, sandalwood, patchouli", "men", "strong", "night"),
+  p("Dolce & Gabbana", "Light Blue Pour Homme", EDT, "citrus", "mandarin, grapefruit, juniper, bergamot | pepper, rosemary, rosewood | musk, oakmoss, incense", "men", "light", "day"),
+  p("Dolce & Gabbana", "The One for Men", EDP, "spicy", "grapefruit, coriander, basil | cardamom, ginger, orange blossom | tobacco, amber, cedar", "men", "moderate", "night"),
+  p("Burberry", "Hero", EDT, "woody", "bergamot | juniper, black pepper | cedar", "men", "moderate", "day"),
+  p("Gucci", "Guilty Pour Homme", EDT, "aromatic", "lemon, lavender, pink pepper | orange blossom, neroli | cedar, patchouli", "men", "moderate", "any"),
+  p("Valentino", "Uomo Born in Roma", EDT, "woody", "salt, violet leaf, mineral notes | ginger, sage | vetiver, smoky woods", "men", "moderate", "any"),
+  p("Carolina Herrera", "Bad Boy", EDT, "gourmand", "white pepper, black pepper, bergamot | sage, cedar | tonka bean, cacao, amberwood", "men", "moderate", "night"),
+  p("Carolina Herrera", "212 VIP Men", EDT, "spicy", "lime, passion fruit, ginger, pepper | mint, gin | leather, amber, woody notes", "men", "strong", "night"),
+  p("Montblanc", "Explorer", EDP, "woody", "bergamot, pink pepper, clary sage | vetiver, leather | patchouli, ambroxan", "men", "moderate", "any"),
+  p("Montblanc", "Legend", EDT, "aromatic", "bergamot, lavender, pineapple leaf | oakmoss, geranium, apple, rose | tonka bean, sandalwood", "men", "moderate", "day"),
+  p("Davidoff", "Cool Water", EDT, "aquatic", "sea water, lavender, mint, green notes, rosemary, coriander | sandalwood, neroli, jasmine, geranium | musk, tobacco, cedar, oakmoss, amber", "men", "moderate", "day"),
+  p("Lacoste", "L.12.12 Blanc", EDT, "fresh", "grapefruit, rosemary, cardamom | ylang-ylang, tuberose | cedar, suede, vetiver", "men", "light", "day"),
+  p("Nautica", "Voyage", EDT, "aquatic", "green apple, green leaves | lotus, mimosa, water notes | cedar, musk, oakmoss, amber", "men", "light", "day"),
+  p("Calvin Klein", "Eternity for Men", EDT, "aromatic", "lavender, mandarin, lemon, bergamot | sage, basil, jasmine, geranium, juniper | sandalwood, vetiver, rosewood, amber", "men", "moderate", "any"),
+  p("Calvin Klein", "Obsession for Men", EDT, "oriental", "mandarin, lavender, bergamot, grapefruit, coriander | cinnamon, nutmeg, carnation, myrrh, sage | amber, musk, vanilla, sandalwood, vetiver", "men", "strong", "night"),
+  p("Armaf", "Club de Nuit Intense Man", EDT, "fruity", "lemon, pineapple, bergamot, blackcurrant, apple | birch, jasmine, rose | musk, ambergris, patchouli, vanilla", "men", "strong", "any"),
+  p("Rasasi", "Hawas for Him", EDP, "aquatic", "apple, bergamot, lemon, cinnamon | plum, orange blossom, cardamom, water notes | ambergris, musk, moss, driftwood", "men", "strong", "any"),
+  p("Lattafa", "Asad", EDP, "spicy", "black pepper, pineapple, tobacco | coffee, patchouli, iris | vanilla, amber, dry wood, labdanum, benzoin", "men", "strong", "night"),
+  p("Afnan", "9pm", EDP, "gourmand", "apple, cinnamon, lavender, bergamot | orange blossom, lily of the valley | vanilla, tonka bean, amber, patchouli", "men", "strong", "night"),
+  p("Skinn by Titan", "Raw", EDP, "woody", "citrus | fresh spices | woody notes, musk", "men", "moderate", "any"),
+  p("Fogg", "Master Oak", "deodorant", "woody", "fresh notes | woody notes | musk", "men", "light", "day"),
+  p("Wild Stone", "Code", EDP, "woody", "citrus | spices | woody notes", "men", "moderate", "any"),
+  p("Park Avenue", "Voyage", EDP, "fresh", "citrus | lavender | woody notes", "men", "moderate", "day"),
+  p("Axe", "Dark Temptation", "deodorant", "gourmand", "spicy notes | chocolate | amber, woody notes", "men", "light", "night"),
+  p("Nivea Men", "Fresh Active", "deodorant", "aquatic", "marine notes | green notes | musk", "men", "light", "day"),
+
+  // Women
+  p("Chanel", "No. 5 EDP", EDP, "floral", "aldehydes, ylang-ylang, neroli, bergamot | jasmine, rose, iris, lily of the valley | sandalwood, vanilla, vetiver, musk", "women", "strong", "any"),
+  p("Chanel", "Coco Mademoiselle", EDP, "floral", "orange, bergamot | rose, jasmine | patchouli, vetiver, vanilla, white musk", "women", "strong", "any"),
+  p("Chanel", "Chance Eau Tendre", EDT, "fruity", "grapefruit, quince | jasmine, hyacinth | white musk, iris, cedar", "women", "light", "day"),
+  p("Dior", "J'adore", EDP, "floral", "pear, melon, magnolia, peach, mandarin | jasmine, lily of the valley, tuberose, rose, freesia | musk, vanilla, cedar", "women", "moderate", "any"),
+  p("Dior", "Miss Dior", EDP, "floral", "mandarin | lily of the valley, peony, iris, rose | musk, vanilla, tonka bean", "women", "moderate", "day"),
+  p("Dior", "Miss Dior Blooming Bouquet", EDT, "floral", "mandarin | peony, damask rose, apricot, peach | white musk", "women", "light", "day"),
+  p("Dior", "Hypnotic Poison", EDT, "gourmand", "coconut, plum, apricot | rosewood, jasmine, caraway, tuberose, rose | vanilla, almond, sandalwood, musk", "women", "strong", "night"),
+  p("Yves Saint Laurent", "Black Opium", EDP, "gourmand", "pear, pink pepper, orange blossom | coffee, jasmine, bitter almond | vanilla, patchouli, cedar", "women", "strong", "night"),
+  p("Yves Saint Laurent", "Libre", EDP, "floral", "lavender, mandarin, blackcurrant | orange blossom, jasmine | vanilla, musk, cedar, ambergris", "women", "strong", "any"),
+  p("Yves Saint Laurent", "Mon Paris", EDP, "fruity", "strawberry, raspberry, pear, bergamot | datura, peony, jasmine, orange blossom | patchouli, white musk, vanilla", "women", "strong", "night"),
+  p("Lancôme", "La Vie Est Belle", EDP, "gourmand", "blackcurrant, pear | iris, jasmine, orange blossom | praline, vanilla, patchouli, tonka bean", "women", "strong", "night"),
+  p("Lancôme", "Idôle", EDP, "floral", "pear, bergamot | rose, jasmine | white musk, vanilla, cedar", "women", "light", "day"),
+  p("Lancôme", "Trésor", EDP, "floral", "peach, apricot blossom, pineapple, lilac | rose, iris, heliotrope, lily of the valley | vanilla, sandalwood, amber, musk", "women", "moderate", "any"),
+  p("Carolina Herrera", "Good Girl", EDP, "gourmand", "almond, coffee, bergamot | tuberose, jasmine, orange blossom, rose | tonka bean, cacao, vanilla, sandalwood, musk", "women", "strong", "night"),
+  p("Rabanne", "Lady Million", EDP, "floral", "raspberry, neroli, lemon | jasmine, orange blossom, gardenia | honey, patchouli, amber", "women", "strong", "night"),
+  p("Rabanne", "Olympéa", EDP, "gourmand", "water jasmine, green mandarin, ginger flower | vanilla, salt | sandalwood, cashmere wood, ambergris", "women", "moderate", "any"),
+  p("Gucci", "Bloom", EDP, "floral", "rangoon creeper | jasmine sambac | tuberose", "women", "moderate", "any"),
+  p("Gucci", "Guilty Pour Femme", EDT, "fruity", "mandarin, pink pepper, bergamot | lilac, geranium, peach | patchouli, amber", "women", "moderate", "night"),
+  p("Gucci", "Flora Gorgeous Gardenia", EDP, "floral", "pear blossom, red berries | gardenia, jasmine | brown sugar, patchouli", "women", "moderate", "day"),
+  p("Versace", "Bright Crystal", EDT, "fruity", "yuzu, pomegranate | peony, magnolia, lotus | musk, mahogany, amber", "women", "light", "day"),
+  p("Versace", "Crystal Noir", EDT, "oriental", "pepper, ginger, cardamom | coconut, gardenia, orange blossom, peony | amber, sandalwood, musk", "women", "moderate", "night"),
+  p("Marc Jacobs", "Daisy", EDT, "floral", "strawberry, violet leaf, grapefruit | gardenia, violet, jasmine | musk, vanilla, white woods", "women", "light", "day"),
+  p("Viktor&Rolf", "Flowerbomb", EDP, "floral", "tea, bergamot, osmanthus | jasmine sambac, freesia, orchid, rose | patchouli, musk", "women", "strong", "night"),
+  p("Giorgio Armani", "Sì", EDP, "fruity", "blackcurrant | may rose, freesia | vanilla, patchouli, ambroxan, woody notes", "women", "moderate", "any"),
+  p("Giorgio Armani", "My Way", EDP, "floral", "orange blossom, bergamot | tuberose, jasmine | vanilla, white musk, cedar", "women", "moderate", "any"),
+  p("Valentino", "Donna Born in Roma", EDP, "floral", "blackcurrant, pink pepper, bergamot | jasmine sambac, jasmine tea | vanilla, guaiac wood, cashmeran", "women", "strong", "night"),
+  p("Burberry", "Her", EDP, "fruity", "strawberry, raspberry, blackberry, sour cherry, mandarin | jasmine, violet | musk, vanilla, cashmeran, amber, patchouli", "women", "moderate", "day"),
+  p("Calvin Klein", "Euphoria", EDP, "oriental", "pomegranate, persimmon, green notes | black orchid, lotus, champaca | mahogany, violet, amber, musk, cream", "women", "strong", "night"),
+  p("Dolce & Gabbana", "Light Blue", EDT, "citrus", "Sicilian lemon, apple, cedar, bellflower | bamboo, jasmine, white rose | cedar, musk, amber", "women", "light", "day"),
+  p("Dolce & Gabbana", "The One", EDP, "fruity", "peach, lychee, mandarin, bergamot | lily, plum, jasmine, lily of the valley | vanilla, amber, musk, vetiver", "women", "moderate", "night"),
+  p("Mugler", "Alien", EDP, "floral", "jasmine sambac | cashmeran, woody notes | white amber", "women", "strong", "night"),
+  p("Mugler", "Angel", EDP, "gourmand", "melon, coconut, mandarin, bergamot, cotton candy | honey, apricot, blackberry, plum, red berries, jasmine | patchouli, chocolate, caramel, vanilla, tonka bean, musk", "women", "strong", "night"),
+  p("Givenchy", "L'Interdit", EDP, "floral", "pear, bergamot | tuberose, orange blossom, jasmine | vetiver, patchouli, ambroxan, vanilla", "women", "moderate", "night"),
+  p("Chloé", "Chloé EDP", EDP, "floral", "peony, lychee, freesia | rose, magnolia, lily of the valley | cedar, amber", "women", "moderate", "day"),
+  p("Narciso Rodriguez", "For Her EDP", EDP, "musky", "rose, peach | musk, amber | patchouli, vetiver", "women", "moderate", "any"),
+  p("Jimmy Choo", "Jimmy Choo EDP", EDP, "fruity", "pear, mandarin, green notes | tiger orchid | toffee, patchouli", "women", "moderate", "night"),
+  p("Estée Lauder", "Pleasures", EDP, "floral", "green notes, white lily, violet leaf | peony, lilac, pink pepper | sandalwood, patchouli", "women", "light", "day"),
+  p("Elizabeth Arden", "Green Tea", "eau de toilette", "fresh", "lemon, bergamot, orange, peppermint, rhubarb | green tea, jasmine, carnation, oakmoss | musk, amber", "women", "light", "day"),
+  p("Bvlgari", "Omnia Crystalline", EDT, "fresh", "bamboo, nashi pear | lotus, tea | guaiac wood, balsa wood, musk", "women", "light", "day"),
+  p("Tom Ford", "Black Orchid", EDP, "oriental", "truffle, gardenia, blackcurrant, ylang-ylang, bergamot | black orchid, spices, lotus, fruity notes | chocolate, patchouli, vanilla, incense, sandalwood, vetiver", "women", "strong", "night"),
+  p("Parfums de Marly", "Delina", EDP, "floral", "lychee, rhubarb, bergamot, nutmeg | turkish rose, peony, musk, vanilla | cashmeran, incense, cedar, vetiver", "women", "strong", "any"),
+  p("Jo Malone", "Peony & Blush Suede", "cologne", "floral", "red apple | peony, rose, jasmine, gillyflower | suede", "women", "light", "day"),
+  p("Victoria's Secret", "Bombshell", EDP, "fruity", "passion fruit, grapefruit, pineapple, strawberry | peony, vanilla orchid, jasmine, lily of the valley | musk, woody notes, oakmoss", "women", "moderate", "any"),
+  p("Victoria's Secret", "Bare Vanilla", "body mist", "gourmand", " | whipped vanilla | cashmere, musk", "women", "light", "any"),
+  p("Bath & Body Works", "Japanese Cherry Blossom", "body mist", "floral", "asian pear, mimosa | cherry blossom, jasmine | sandalwood, white musk", "women", "light", "day"),
+  p("Bath & Body Works", "Warm Vanilla Sugar", "body mist", "gourmand", "white orchid, coconut | vanilla, sugar | sandalwood, musk", "women", "light", "night"),
+  p("Ariana Grande", "Cloud", EDP, "gourmand", "lavender, pear, bergamot | whipped cream, praline, coconut, vanilla orchid | blonde woods, musk", "women", "moderate", "any"),
+  p("Kayali", "Vanilla 28", EDP, "gourmand", "brown sugar | vanilla orchid, jasmine | tonka bean, amber, musk", "women", "strong", "night"),
+  p("Lattafa", "Yara", EDP, "gourmand", "orchid, heliotrope, tangerine | tropical fruits, gourmand notes | vanilla, musk, sandalwood", "women", "moderate", "any"),
+  p("Nina Ricci", "Nina", EDT, "fruity", "lime, lemon | toffee apple, peony, moonflower | praline, white musk, apple tree wood, cedar", "women", "light", "day"),
+  p("Yardley London", "English Lavender", "body mist", "aromatic", "lavender, bergamot | geranium, clary sage | musk, cedar", "women", "light", "day"),
+  p("Yardley London", "English Rose", "body mist", "floral", "bergamot | rose, violet | musk", "women", "light", "day"),
+  p("Skinn by Titan", "Celeste", EDP, "floral", "fruity notes | floral notes | musk", "women", "moderate", "any"),
+  p("Engage", "Woman Blush", "deodorant", "floral", "fruity notes | floral notes | musk", "women", "light", "day"),
+
+  // Unisex & niche
+  p("Calvin Klein", "CK One", EDT, "citrus", "pineapple, green notes, mandarin, papaya, bergamot, cardamom, lemon | lily, jasmine, violet, nutmeg, rose, freesia | green notes, musk, cedar, sandalwood, oakmoss, amber", "unisex", "light", "day"),
+  p("Tom Ford", "Oud Wood", EDP, "oriental", "rosewood, cardamom, Chinese pepper | oud, sandalwood, vetiver | tonka bean, vanilla, amber", "unisex", "moderate", "night"),
+  p("Tom Ford", "Tobacco Vanille", EDP, "gourmand", "tobacco leaf, spicy notes | vanilla, cacao, tonka bean, tobacco blossom | dried fruits, woody notes", "unisex", "strong", "night"),
+  p("Tom Ford", "Ombré Leather", EDP, "leather", "cardamom | leather, jasmine sambac | amber, moss, patchouli", "unisex", "strong", "night"),
+  p("Tom Ford", "Neroli Portofino", EDP, "citrus", "bergamot, mandarin, lemon, bitter orange, lavender, rosemary | neroli, orange blossom, jasmine | amber, angelica, ambrette", "unisex", "moderate", "day"),
+  p("Tom Ford", "Lost Cherry", EDP, "gourmand", "black cherry, cherry liqueur, bitter almond | turkish rose, jasmine sambac | peru balsam, tonka bean, sandalwood, vetiver, cedar", "unisex", "strong", "night"),
+  p("Maison Francis Kurkdjian", "Baccarat Rouge 540", EDP, "oriental", "saffron, jasmine | amberwood, ambergris | fir resin, cedar", "unisex", "strong", "any"),
+  p("Le Labo", "Santal 33", EDP, "woody", "cardamom, violet | iris, papyrus | sandalwood, cedar, leather", "unisex", "moderate", "any"),
+  p("Le Labo", "Another 13", EDP, "musky", "pear, ambrette | jasmine, moss | ambroxan, musk", "unisex", "moderate", "any"),
+  p("Byredo", "Gypsy Water", EDP, "woody", "bergamot, lemon, pepper, juniper berries | incense, pine needles, orris | amber, vanilla, sandalwood", "unisex", "light", "day"),
+  p("Byredo", "Bal d'Afrique", EDP, "woody", "bergamot, lemon, neroli, african marigold | violet, jasmine, cyclamen | vetiver, musk, black amber, cedar", "unisex", "moderate", "any"),
+  p("Byredo", "Mojave Ghost", EDP, "woody", "ambrette, nesberry | violet, sandalwood, magnolia | cedar, chantilly musk, amber", "unisex", "light", "day"),
+  p("Jo Malone", "Wood Sage & Sea Salt", "cologne", "aquatic", "ambrette, grapefruit | sea salt, red algae | sage", "unisex", "light", "day"),
+  p("Jo Malone", "English Pear & Freesia", "cologne", "fruity", "pear, melon | freesia, rose | patchouli, musk, amber", "unisex", "light", "day"),
+  p("Jo Malone", "Lime Basil & Mandarin", "cologne", "citrus", "lime, mandarin | basil, thyme | vetiver", "unisex", "light", "day"),
+  p("Maison Margiela", "Replica Jazz Club", EDT, "gourmand", "pink pepper, neroli, lemon | rum, vetiver, clary sage | tobacco leaf, vanilla, styrax", "unisex", "moderate", "night"),
+  p("Maison Margiela", "Replica By the Fireplace", EDT, "woody", "clove, pink pepper, orange blossom | chestnut, guaiac wood, juniper | vanilla, peru balsam, cashmeran", "unisex", "moderate", "night"),
+  p("Maison Margiela", "Replica Lazy Sunday Morning", EDT, "musky", "aldehydes, pear, lily of the valley | iris, orange blossom, rose | white musk, ambrette, patchouli", "unisex", "light", "day"),
+  p("Maison Margiela", "Replica Beach Walk", EDT, "floral", "bergamot, lemon, pink pepper | coconut milk, ylang-ylang, heliotrope | musk, cedar", "unisex", "light", "day"),
+  p("Creed", "Silver Mountain Water", EDP, "fresh", "bergamot, mandarin | green tea, blackcurrant | musk, petitgrain, sandalwood, galbanum", "unisex", "moderate", "day"),
+  p("Xerjoff", "Naxos", EDP, "gourmand", "lavender, bergamot, lemon | honey, cinnamon, cashmeran, jasmine | tobacco leaf, tonka bean, vanilla", "unisex", "strong", "night"),
+  p("Initio", "Oud for Greatness", EDP, "oriental", "saffron, nutmeg, lavender | agarwood | patchouli, musk", "unisex", "strong", "night"),
+  p("Kilian", "Angels' Share", EDP, "gourmand", "cognac | cinnamon, tonka bean, oak | praline, vanilla, sandalwood", "unisex", "strong", "night"),
+  p("Mancera", "Cedrat Boisé", EDP, "woody", "lemon, blackcurrant, bergamot, spices | fruity notes, jasmine, patchouli | leather, sandalwood, vanilla, white musk, oakmoss, cedar", "unisex", "strong", "any"),
+  p("Diptyque", "Philosykos", EDT, "fruity", "fig leaf, green notes | fig, coconut | fig tree wood, cedar", "unisex", "light", "day"),
+  p("Diptyque", "Do Son", EDT, "floral", "orange blossom, pink pepper, marine notes | tuberose, rose, jasmine | musk, benzoin", "unisex", "moderate", "day"),
+  p("Diptyque", "Tam Dao", EDT, "woody", "rosewood, myrtle, cypress | sandalwood, cedar | amber, musk", "unisex", "moderate", "any"),
+  p("Juliette Has a Gun", "Not a Perfume", EDP, "musky", " | | ambroxan", "unisex", "light", "any"),
+  p("Escentric Molecules", "Molecule 01", EDT, "woody", " | | iso e super", "unisex", "light", "any"),
+  p("Lattafa", "Khamrah", EDP, "gourmand", "cinnamon, nutmeg, bergamot | dates, praline, tuberose, mahonial | vanilla, tonka bean, amberwood, myrrh, benzoin, akigalawood", "unisex", "strong", "night"),
+  p("Ajmal", "Dahn Al Oudh", "attar", "oriental", " | aged oud | resins, musk", "unisex", "strong", "night"),
+  p("Kannauj", "Mitti Attar", "attar", "woody", " | baked earth, petrichor | sandalwood", "unisex", "moderate", "any"),
+  p("Kannauj", "Rooh Gulab Attar", "attar", "floral", " | damask rose | ", "unisex", "moderate", "any"),
+  p("Kannauj", "Shamama Attar", "attar", "spicy", "saffron, spices | herbs, rose | oud, musk, sandalwood", "unisex", "strong", "night"),
+  p("Kannauj", "Chandan Attar", "attar", "woody", " | | mysore sandalwood", "unisex", "moderate", "any"),
+  p("Kannauj", "Kewda Attar", "attar", "floral", " | kewda | sandalwood", "unisex", "moderate", "day"),
+  p("Kannauj", "Mogra Attar", "attar", "floral", " | mogra | sandalwood", "unisex", "moderate", "any"),
+  p("Kannauj", "Khus Attar", "attar", "fresh", " | khus | ", "unisex", "moderate", "day"),
+  p("Kannauj", "Hina Attar", "attar", "spicy", "spices | herbs, rose | sandalwood, musk", "unisex", "strong", "night"),
+];
+
+export const perfumeById = (id) => PERFUMES.find((x) => x.id === id) || null;
+
+export const perfumeLabel = (x) => (x ? `${x.brand} ${x.name}` : "");
+
+/** Search by brand, name or note. Returns catalogue entries, best matches first. */
+export function searchPerfumes(query, { forWho, limit = 50 } = {}) {
+  const q = String(query || "").trim().toLowerCase();
+  const pool = forWho && forWho !== "other" ? PERFUMES.filter((x) => x.for === forWho || x.for === "unisex") : PERFUMES;
+  if (!q) return pool.slice(0, limit);
+  const scored = pool
+    .map((x) => {
+      const label = perfumeLabel(x).toLowerCase();
+      const score = label.startsWith(q) ? 3 : x.name.toLowerCase().startsWith(q) ? 2.5 : label.includes(q) ? 2 : x.notes.toLowerCase().includes(q) ? 1 : 0;
+      return [x, score];
+    })
+    .filter(([, s]) => s > 0)
+    .sort((a, b) => b[1] - a[1]);
+  return scored.slice(0, limit).map(([x]) => x);
+}
